@@ -1,24 +1,35 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Hello Test Website</title>
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <main class="card">
-      <h1>It Works!</h1>
-      <p>Built with ChatGPT Code-to-Cloud Bridge.</p>
-      <button id="btn">Tap me: 0</button>
-    </main>
-    <script>
-      let count = 0;
-      const btn = document.getElementById('btn');
-      btn.addEventListener('click', () => {
-        count += 1;
-        btn.textContent = 'Tap me: ' + count;
-      });
-    </script>
-  </body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hello Site — Rolling Ring Test</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="stage">
+    <h1>CBP Bridge v2 Live Test</h1>
+    <p class="subtitle">Rolling ring deployed via olipramod20-svg/hello-site</p>
+
+    <div class="track">
+      <div class="ring-runner">
+        <div class="ring"></div>
+      </div>
+      <div class="ground"></div>
+    </div>
+
+    <div class="controls">
+      <button id="toggleBtn" type="button">Pause</button>
+    </div>
+  </main>
+
+  <script>
+    const btn = document.getElementById('toggleBtn');
+    const stage = document.querySelector('.track');
+    btn.addEventListener('click', () => {
+      const paused = stage.classList.toggle('paused');
+      btn.textContent = paused ? 'Roll' : 'Pause';
+    });
+  </script>
+</body>
 </html>
